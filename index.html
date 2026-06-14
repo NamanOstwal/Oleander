@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oleander Farms | Luxury Resort & Retreat in Karjat</title>
+    <meta name="description" content="Experience Earthy Luxury at Oleander Farms, a 5-star Karjat resort. Lakeside rooms, private plunge pools, world-class dining, and nature-inspired spa.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Headings) & Poppins (Sans-serif Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Flatpickr (Datepicker) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <!-- SEO JSON-LD Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Hotel",
+      "name": "Oleander Farms Resort",
+      "description": "Experience Earthy Luxury at Oleander Farms, a 5-star Karjat resort. Lakeside rooms, private plunge pools, world-class dining, and nature-inspired spa.",
+      "image": "https://oleanderfarms.com/wp-content/uploads/2024/04/Amenities-oleander-farm-e1712731126585.jpg",
+      "logo": "https://oleanderfarms.com/wp-content/uploads/2025/08/Oleander-farm-logo-1.svg",
+      "url": "https://oleanderfarms.com",
+      "telephone": "+91 98765 43210",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Karjat Chowk Road, Wavarle Village, Khalapur",
+        "addressLocality": "Karjat",
+        "addressRegion": "Maharashtra",
+        "postalCode": "410206",
+        "addressCountry": "IN"
+      },
+      "starRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      }
+    }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & RESET (Earthy Luxury Palette)
+           ========================================================================== */
+        :root {
+            /* Palette Colors */
+            --color-forest: #1E352F;       /* Deep Luxury Forest Green */
+            --color-forest-dark: #0D1B17;  /* Darkest Green for text/footers */
+            --color-sand: #D4A373;         /* Elegant Earthy Sand/Terracotta */
+            --color-gold: #CFB53B;         /* Warm Metallic Gold Accents */
+            --color-cream: #FDFBF7;        /* Soft Warm Cream Background */
+            --color-charcoal: #2C3531;     /* Text Color */
+            
+            /* Glassmorphism Styles */
+            --glass-bg: rgba(30, 53, 47, 0.45);
+            --glass-border: rgba(212, 163, 115, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(13, 27, 23, 0.25);
+            
+            /* Typography Scale */
+            --fs-h1: clamp(2.5rem, 5vw + 1rem, 5.5rem);
+            --fs-h2: clamp(2rem, 3.5vw + 0.5rem, 3.8rem);
+            --fs-h3: clamp(1.5rem, 2vw + 0.5rem, 2.5rem);
+            --fs-body: clamp(0.9rem, 0.2vw + 0.8rem, 1.1rem);
+            
+            /* Transitions */
+            --transition-primary: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-sand) var(--color-forest-dark);
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            color: var(--color-forest-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-primary);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-forest-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-sand);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold);
+        }
+
+        /* ==========================================================================
+           2. MICRO-INTERACTIONS & UTILITIES
+           ========================================================================== */
+        /* Custom Cursor Glow (Desktop Only) */
+        .cursor-glow {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-sand);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        @media (hover: none) {
+            .cursor-glow, .cursor-dot { display: none; }
+        }
+
+        /* Magnetic Button Base */
+        .btn-magnetic-container {
+            display: inline-block;
+            position: relative;
+        }
+
+        .btn-premium {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background: var(--color-forest);
+            color: var(--color-cream);
+            border: 1px solid var(--color-sand);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(30, 53, 47, 0.15);
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--color-sand), var(--color-gold));
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-premium:hover {
+            color: var(--color-forest-dark);
+            border-color: var(--color-gold);
+            box-shadow: 0 8px 25px rgba(207, 181, 59, 0.25);
+        }
+
+        .btn-premium:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-premium i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-premium:hover i {
+            transform: translateX(5px);
+        }
+
+        .section-padding {
+            padding: clamp(4rem, 8vw, 8rem) 0;
+        }
+
+        .text-center { text-align: center; }
+
+        .subtitle-premium {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-sand);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .subtitle-premium::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--color-sand);
+            margin: 0.5rem auto 0;
+        }
+
+        .title-premium {
+            font-size: var(--fs-h2);
+            color: var(--color-forest-dark);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Glass Card Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* ==========================================================================
+           3. NAVBAR & MEGA MENU
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(30, 53, 47, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+            transition: transform 0.4s ease, background-color 0.4s ease;
+        }
+
+        header.header-hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+            padding: 0 3rem;
+        }
+
+        .logo-wrap img {
+            height: 55px;
+            width: auto;
+            transition: var(--transition-primary);
+        }
+
+        .logo-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            height: 100%;
+        }
+
+        .nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 0 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-cream);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-link i {
+            margin-left: 6px;
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        /* Nav Link Underline Hover Effect */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 25px;
+            left: 1.5rem;
+            width: calc(100% - 3rem);
+            height: 1px;
+            background-color: var(--color-gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-item:hover .nav-link::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Keyboard Accessibility: Open Mega Menu on link Focus or within Item Focus */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: max-content;
+            min-width: 480px;
+            background: rgba(13, 27, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 163, 115, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            z-index: 1010;
+        }
+
+        .nav-item:hover .mega-menu,
+        .nav-item:focus-within .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .mega-col-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--color-gold);
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+            padding-bottom: 0.4rem;
+            letter-spacing: 1px;
+        }
+
+        .mega-menu ul {
+            list-style: none;
+        }
+
+        .mega-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .mega-menu a {
+            font-size: 0.85rem;
+            color: var(--color-cream);
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+        }
+
+        .mega-menu a:hover {
+            color: var(--color-sand);
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .mega-menu a i {
+            margin-right: 8px;
+            font-size: 0.65rem;
+            color: var(--color-sand);
+        }
+
+        /* Mobile Menu Toggle Button */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-cream);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Mobile Side Navigation Drawer */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 380px;
+            height: 100vh;
+            background: var(--color-forest-dark);
+            z-index: 2000;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-nav-close {
+            font-size: 1.8rem;
+            color: var(--color-cream);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-menu-list > li > a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--color-cream);
+            display: block;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+            padding-bottom: 0.5rem;
+        }
+
+        .mobile-submenu {
+            list-style: none;
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-submenu a {
+            font-size: 0.9rem;
+            color: var(--color-sand);
+        }
+
+        .mobile-nav-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-nav-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION & THREE.JS CANVAS
+           ========================================================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--color-forest-dark);
+        }
+
+        /* WebGL Background Canvas */
+        #hero-webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #webgl-hero {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(13, 27, 23, 0.4) 0%, rgba(13, 27, 23, 0.2) 60%, rgba(13, 27, 23, 0.6) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--color-cream);
+            max-width: 900px;
+            padding: 0 2rem;
+            margin-top: -50px;
+        }
+
+        .hero-title {
+            font-size: var(--fs-h1);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-title span {
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: var(--color-cream);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--color-sand) 50%, transparent 50%);
+            background-size: 100% 200%;
+            animation: scrollLineAnimation 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes scrollLineAnimation {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 200%; }
+        }
+
+        /* ==========================================================================
+           5. FLOATING GLASS BOOKING WIDGET
+           ========================================================================== */
+        .booking-widget-container {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 4rem);
+            max-width: 1100px;
+            z-index: 10;
+        }
+
+        .booking-widget {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 1.5rem;
+            padding: 2rem 2.5rem;
+            align-items: end;
+        }
+
+        .booking-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .booking-field label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-sand);
+            font-weight: 600;
+        }
+
+        .booking-input-wrapper {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.3);
+            padding-bottom: 0.5rem;
+            color: var(--color-cream);
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .booking-input-wrapper:hover {
+            border-color: var(--color-gold);
+        }
+
+        .booking-input-wrapper i {
+            margin-right: 12px;
+            color: var(--color-sand);
+            font-size: 0.9rem;
+        }
+
+        .booking-input-wrapper input {
+            background: none;
+            border: none;
+            color: var(--color-cream);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        /* Guests Dropdown Selection Panel */
+        .guests-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            width: 280px;
+            background: rgba(13, 27, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--color-sand);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .guests-dropdown-panel.active {
+            display: flex;
+        }
+
+        .guest-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .guest-label h5 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: var(--color-cream);
+            font-weight: 500;
+        }
+
+        .guest-label p {
+            font-size: 0.7rem;
+            color: var(--color-sand);
+        }
+
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guest-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--color-sand);
+            background: none;
+            color: var(--color-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .guest-btn:hover {
+            background-color: var(--color-sand);
+            color: var(--color-forest-dark);
+        }
+
+        .guest-count {
+            color: var(--color-cream);
+            font-size: 0.9rem;
+            font-weight: 500;
+            min-width: 15px;
+            text-align: center;
+        }
+
+        .booking-submit-btn {
+            padding: 1rem 2rem;
+            background-color: var(--color-sand);
+            border: 1px solid var(--color-gold);
+            color: var(--color-forest-dark);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .booking-submit-btn:hover {
+            background-color: var(--color-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(207, 181, 59, 0.3);
+        }
+
+        /* ==========================================================================
+           6. INTRO SECTION & STATS COUNT-UP
+           ========================================================================== */
+        .intro-section {
+            padding-top: 140px; /* Offset the widget */
+            background-color: var(--color-cream);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .intro-text-wrap {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .intro-story {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            color: var(--color-charcoal);
+            opacity: 0.85;
+        }
+
+        /* Split-Image Collage */
+        .collage-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+            position: relative;
+        }
+
+        .collage-img {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .collage-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .collage-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .collage-img-1 {
+            grid-column: 1 / 8;
+            grid-row: 1 / 8;
+            height: 350px;
+            z-index: 2;
+        }
+
+        .collage-img-2 {
+            grid-column: 7 / 13;
+            grid-row: 4 / 11;
+            height: 300px;
+            z-index: 3;
+            margin-top: 20px;
+            border: 4px solid var(--color-cream);
+        }
+
+        .collage-accent {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            border: 2px dashed var(--color-sand);
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.5;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(212, 163, 115, 0.25);
+            padding-top: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--color-forest);
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-charcoal);
+            opacity: 0.7;
+        }
+
+        /* ==========================================================================
+           7. ACCOMMODATIONS GRID (3D Tilt Cards)
+           ========================================================================== */
+        .rooms-section {
+            background-color: #F5F2EC; /* Slightly darker cream for contrast */
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        /* 3D Tilt Card Base styling */
+        .room-card-wrapper {
+            perspective: 1000px;
+        }
+
+        .room-card {
+            background: var(--color-cream);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .room-card:hover {
+            box-shadow: 0 25px 50px rgba(13, 27, 23, 0.12);
+        }
+
+        .room-img-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            transform: translateZ(20px); /* Gives 3D lift to elements */
+        }
+
+        .room-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .room-card:hover .room-img-container img {
+            transform: scale(1.1);
+        }
+
+        /* Gradient Overlay */
+        .room-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 53, 47, 0.7) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .room-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(253, 251, 247, 0.9);
+            color: var(--color-forest-dark);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            z-index: 2;
+            border: 1px solid var(--color-sand);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .room-card-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            transform: translateZ(40px); /* Higher 3D lift */
+        }
+
+        .room-title {
+            font-size: 1.8rem;
+            color: var(--color-forest-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .room-desc {
+            font-size: 0.85rem;
+            color: var(--color-charcoal);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .room-specs {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-sand);
+            border-top: 1px solid rgba(212, 163, 115, 0.2);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+            padding: 0.8rem 0;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .room-specs li i {
+            margin-right: 6px;
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--color-forest);
+        }
+
+        .room-price span {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--color-charcoal);
+            opacity: 0.6;
+        }
+
+        .room-cta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--color-sand);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .room-cta i {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .room-card:hover .room-cta {
+            color: var(--color-gold);
+        }
+
+        .room-card:hover .room-cta i {
+            transform: translateX(4px);
+        }
+
+        /* 3D Shine Reflection Card Overlay */
+        .card-shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+            z-index: 10;
+            pointer-events: none;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* ==========================================================================
+           8. AMENITIES SHOWCASE (Parallax Depth)
+           ========================================================================== */
+        .amenities-section {
+            background-color: var(--color-forest-dark);
+            color: var(--color-cream);
+        }
+
+        .amenities-section .title-premium {
+            color: var(--color-cream);
+        }
+
+        .amenity-panel {
+            display: flex;
+            align-items: center;
+            gap: 6rem;
+            margin-bottom: 8rem;
+            position: relative;
+        }
+
+        .amenity-panel:last-child {
+            margin-bottom: 0;
+        }
+
+        .amenity-panel:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .amenity-img-wrap {
+            flex: 1.1;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 480px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .amenity-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .amenity-text-wrap {
+            flex: 0.9;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .amenity-panel:nth-child(even) .amenity-text-wrap {
+            transform: translateY(40px);
+        }
+
+        .amenity-title {
+            font-size: 2.8rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .amenity-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .amenity-features {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .amenity-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.9;
+        }
+
+        .amenity-features li i {
+            color: var(--color-sand);
+            font-size: 0.8rem;
+        }
+
+        /* ==========================================================================
+           9. TESTIMONIALS SLIDER
+           ========================================================================== */
+        .testimonials-section {
+            background-color: var(--color-cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-carousel-container {
+            margin-top: 4rem;
+            position: relative;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            height: 380px;
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 4rem;
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .testimonial-stars {
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--color-forest-dark);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-sand);
+            color: var(--color-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--color-gold);
+        }
+
+        .testimonial-info h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--color-forest-dark);
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .testimonial-info p {
+            font-size: 0.75rem;
+            color: var(--color-sand);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+        }
+
+        /* Slider Nav Buttons */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(30, 53, 47, 0.1);
+            border: 1px solid var(--color-sand);
+            color: var(--color-forest-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition-primary);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--color-forest);
+            color: var(--color-cream);
+            border-color: var(--color-gold);
+        }
+
+        .slider-btn-prev { left: -60px; }
+        .slider-btn-next { right: -60px; }
+
+        /* Dots indicator */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(30, 53, 47, 0.2);
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .slider-dot.active {
+            background-color: var(--color-gold);
+            width: 24px;
+            border-radius: 10px;
+        }
+
+        /* ==========================================================================
+           10. THE OLEANDER DIFFERENCE
+           ========================================================================== */
+        .difference-section {
+            background-color: #F5F2EC;
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .diff-card {
+            background-color: var(--color-cream);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(212, 163, 115, 0.1);
+            transition: var(--transition-bounce);
+        }
+
+        .diff-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(13, 27, 23, 0.08);
+            border-color: var(--color-gold);
+        }
+
+        .diff-icon-wrap {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(30, 53, 47, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.6rem;
+            color: var(--color-forest);
+            transition: var(--transition-primary);
+        }
+
+        .diff-card:hover .diff-icon-wrap {
+            background-color: var(--color-forest);
+            color: var(--color-gold);
+            transform: rotateY(180deg);
+        }
+
+        .diff-title {
+            font-size: 1.4rem;
+            color: var(--color-forest-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .diff-desc {
+            font-size: 0.85rem;
+            color: var(--color-charcoal);
+            opacity: 0.8;
+        }
+
+        /* ==========================================================================
+           11. PRESS LOGO STRIP & FOOTER
+           ========================================================================== */
+        .press-section {
+            padding: 4rem 0;
+            background-color: var(--color-cream);
+            border-top: 1px solid rgba(212, 163, 115, 0.2);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+        }
+
+        .press-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .press-logo {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .press-logo img {
+            max-height: 42px;
+            width: auto;
+            filter: grayscale(1) contrast(0.8);
+            opacity: 0.45;
+            transition: var(--transition-primary);
+        }
+
+        .press-logo:hover img {
+            filter: grayscale(0) contrast(1);
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-forest-dark);
+            color: var(--color-cream);
+            padding: 6rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo {
+            height: 70px;
+            width: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(253, 251, 247, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--color-cream);
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--color-sand);
+            color: var(--color-forest-dark);
+            border-color: var(--color-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-col-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--color-gold);
+            margin-bottom: 1.8rem;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .footer-col-title::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--color-sand);
+            margin-top: 0.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            opacity: 0.7;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-sand);
+            padding-left: 5px;
+        }
+
+        .footer-address {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        .footer-contact li i {
+            color: var(--color-sand);
+            margin-right: 8px;
+        }
+
+        /* Newsletter Input */
+        .newsletter-form {
+            margin-top: 1rem;
+        }
+
+        .newsletter-input-group {
+            display: flex;
+            border-bottom: 1px solid rgba(253, 251, 247, 0.2);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            transition: var(--transition-primary);
+        }
+
+        .newsletter-input-group:focus-within {
+            border-color: var(--color-gold);
+        }
+
+        .newsletter-input-group input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--color-cream);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        .newsletter-input-group input::placeholder {
+            color: rgba(253, 251, 247, 0.4);
+        }
+
+        .newsletter-submit-btn {
+            background: none;
+            border: none;
+            color: var(--color-sand);
+            cursor: pointer;
+            transition: var(--transition-primary);
+        }
+
+        .newsletter-submit-btn:hover {
+            color: var(--color-gold);
+            transform: translateX(4px);
+        }
+
+        .newsletter-msg {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            min-height: 20px;
+            transition: var(--transition-primary);
+        }
+
+        .newsletter-msg.success { color: var(--color-gold); }
+        .newsletter-msg.error { color: #E74C3C; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(253, 251, 247, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .nav-container { padding: 0 1.5rem; }
+            .nav-link { padding: 0 1rem; }
+            .nav-link::after { left: 1rem; width: calc(100% - 2rem); }
+            .booking-widget { gap: 1rem; padding: 1.5rem; }
+            .rooms-grid { gap: 1.5rem; }
+            .footer-grid { gap: 2.5rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+            .booking-widget {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .booking-submit-btn {
+                grid-column: span 2;
+                padding: 1.2rem;
+            }
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .collage-img-1 { height: 280px; }
+            .collage-img-2 { height: 240px; }
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .amenity-panel {
+                flex-direction: column !important;
+                gap: 2.5rem;
+            }
+            .amenity-img-wrap {
+                width: 100%;
+                height: 380px;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .slider-btn-prev { left: -20px; }
+            .slider-btn-next { right: -20px; }
+            .testimonial-slide { padding: 2rem 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .booking-widget-container {
+                position: relative;
+                bottom: 0;
+                width: 100%;
+                margin-top: -20px;
+            }
+            .booking-widget {
+                border-radius: 0;
+                grid-template-columns: 1fr;
+                box-shadow: none;
+            }
+            .booking-submit-btn {
+                grid-column: span 1;
+            }
+            .intro-section { padding-top: 4rem; }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            .diff-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .testimonial-text { font-size: 1.4rem; }
+            .slider-btn { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .diff-grid { grid-template-columns: 1fr; }
+            .collage-img-1 { grid-column: 1 / 13; height: 220px; }
+            .collage-img-2 { grid-column: 1 / 13; height: 180px; margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor follow glows -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <!-- Backdrop overlay for mobile menu drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+
+    <!-- ==========================================================================
+       1. STICKY NAVBAR SECTION
+       ========================================================================== -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo-wrap" aria-label="Oleander Farms Home">
+                <!-- Authentic Logo asset -->
+                <img src="assets/logo.svg" alt="Oleander Farms Logo">
+            </a>
+            
+            <!-- Desktop Mega-menu links -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#rooms" class="nav-link">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" aria-haspopup="true">Eat & Shop <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="mega-menu" aria-label="Dining and Shopping links">
+                        <div>
+                            <h4 class="mega-col-title">Dining Venues</h4>
+                            <ul>
+                                <li><a href="#"><i class="fa-solid fa-utensils"></i> Saltt Restaurant</a></li>
+                                <li><a href="#"><i class="fa-solid fa-mug-hot"></i> Coffee House</a></li>
+                                <li><a href="#"><i class="fa-solid fa-beer-mug-empty"></i> The Common House</a></li>
+                                <li><a href="#"><i class="fa-solid fa-glass-martini-alt"></i> Pool Bar</a></li>
+                                <li><a href="#"><i class="fa-solid fa-wine-glass"></i> Vintage Wine Cellar</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="mega-col-title">Curated Shopping</h4>
+                            <ul>
+                                <li><a href="#"><i class="fa-solid fa-cookie"></i> Coco Cart</a></li>
+                                <li><a href="#"><i class="fa-solid fa-seedling"></i> Kensho Greenery</a></li>
+                                <li><a href="#"><i class="fa-solid fa-apple-whole"></i> Organic Hub</a></li>
+                                <li><a href="#"><i class="fa-solid fa-shirt"></i> Akashi Clothing</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" aria-haspopup="true">Experiences <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="mega-menu" aria-label="Outdoors and Recreation links">
+                        <div>
+                            <h4 class="mega-col-title">Activities</h4>
+                            <ul>
+                                <li><a href="#"><i class="fa-solid fa-car-side"></i> Vintage Car Ride</a></li>
+                                <li><a href="#"><i class="fa-solid fa-leaf"></i> Potting Experience</a></li>
+                                <li><a href="#"><i class="fa-solid fa-mountain"></i> Nature Trekking</a></li>
+                                <li><a href="#"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Padel Court</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="mega-col-title">Leisure & Play</h4>
+                            <ul>
+                                <li><a href="#"><i class="fa-solid fa-gamepad"></i> Let's Play Arcade</a></li>
+                                <li><a href="#"><i class="fa-solid fa-wine-bottle"></i> Wine Tasting Sessions</a></li>
+                                <li><a href="#"><i class="fa-solid fa-hot-tub-person"></i> Japanese Tea Ceremony</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" aria-haspopup="true">Wellness <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="mega-menu" style="min-width: 250px; grid-template-columns: 1fr;" aria-label="Spa and Salon links">
+                        <div>
+                            <h4 class="mega-col-title">Spa & Salon</h4>
+                            <ul>
+                                <li><a href="#"><i class="fa-solid fa-spa"></i> Ayurvedic Spa Rituals</a></li>
+                                <li><a href="#"><i class="fa-solid fa-heart"></i> Couples Massage Therapy</a></li>
+                                <li><a href="#"><i class="fa-solid fa-scissors"></i> In-House Hair Salon</a></li>
+                                <li><a href="#"><i class="fa-solid fa-certificate"></i> Bridal Makeover Studio</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#amenities" class="nav-link">Amenities</a>
+                </li>
+            </ul>
+
+            <!-- Book Now Magnetic CTA -->
+            <div class="btn-magnetic-container">
+                <a href="#booking-trigger" class="btn-premium btn-magnetic" id="nav-book-btn">Book Now <i class="fa-solid fa-calendar-days"></i></a>
+            </div>
+
+            <!-- Hamburger Button for Mobile -->
+            <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav-drawer" aria-label="Mobile Navigation Drawer">
+        <div class="mobile-nav-header">
+            <img src="assets/logo.svg" alt="Oleander Farms Logo" style="height: 40px; width: auto;">
+            <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close Navigation Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="#about" class="mobile-link">About</a></li>
+            <li><a href="#rooms" class="mobile-link">Rooms</a></li>
+            <li>
+                <a href="#" class="has-submenu">Eat & Shop <i class="fa-solid fa-plus" style="font-size: 1rem; float: right; margin-top: 10px;"></i></a>
+                <ul class="mobile-submenu" style="display: none;">
+                    <li><a href="#">Saltt Restaurant</a></li>
+                    <li><a href="#">Coffee House</a></li>
+                    <li><a href="#">The Common House</a></li>
+                    <li><a href="#">Pool Bar</a></li>
+                    <li><a href="#">Kensho Greenery</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="has-submenu">Experiences <i class="fa-solid fa-plus" style="font-size: 1rem; float: right; margin-top: 10px;"></i></a>
+                <ul class="mobile-submenu" style="display: none;">
+                    <li><a href="#">Vintage Car Ride</a></li>
+                    <li><a href="#">Potting Experience</a></li>
+                    <li><a href="#">Nature Trekking</a></li>
+                    <li><a href="#">Padel Court</a></li>
+                </ul>
+            </li>
+            <li><a href="#amenities" class="mobile-link">Amenities</a></li>
+        </ul>
+        <div style="margin-top: auto; padding-top: 2rem;">
+            <a href="#booking-trigger" class="btn-premium" style="width: 100%; text-align: center;" id="mobile-book-btn">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       2. HERO SECTION & THREE.JS 3D WATER SIMULATION
+       ========================================================================== -->
+    <section class="hero" id="home" aria-label="Introduction Hero">
+        <div id="hero-webgl-container">
+            <!-- Three.js renders in this canvas -->
+            <canvas id="webgl-hero"></canvas>
+        </div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <span class="subtitle-premium" style="color: var(--color-gold); font-size: 0.95rem;">LAKESIDE ESCAPE IN KARJAT</span>
+            <h1 class="hero-title" id="hero-headline">Welcome to the Farm Retreat<br>— <span>In Nature, With Luxury</span></h1>
+            <div class="hero-buttons">
+                <div class="btn-magnetic-container">
+                    <a href="#about" class="btn-premium btn-magnetic">Explore The Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-down">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. FLOATING GLASS BOOKING WIDGET
+       ========================================================================== -->
+    <div class="booking-widget-container" id="booking-trigger">
+        <form class="booking-widget glass-card" onsubmit="event.preventDefault(); alert('Redirecting to Reservations System with your selected filters...');" aria-label="Room Booking Form">
+            <!-- Check-in field -->
+            <div class="booking-field">
+                <label for="check-in">Check In</label>
+                <div class="booking-input-wrapper">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <input type="text" id="check-in" placeholder="Select Date" readonly required>
+                </div>
+            </div>
+            
+            <!-- Check-out field -->
+            <div class="booking-field">
+                <label for="check-out">Check Out</label>
+                <div class="booking-input-wrapper">
+                    <i class="fa-solid fa-calendar-minus"></i>
+                    <input type="text" id="check-out" placeholder="Select Date" readonly required>
+                </div>
+            </div>
+
+            <!-- Rooms Selection -->
+            <div class="booking-field">
+                <label for="booking-room">Room Type</label>
+                <div class="booking-input-wrapper">
+                    <i class="fa-solid fa-bed"></i>
+                    <select id="booking-room" aria-label="Select Accommodation Room Type" style="background:none; border:none; color:var(--color-cream); font-size:0.9rem; outline:none; width:100%; cursor:pointer;">
+                        <option value="lake-view" style="color:#000;">Lake View Room</option>
+                        <option value="plunge-pool" style="color:#000;">Plunge Pool Room</option>
+                        <option value="lawn-view" style="color:#000;">Lawn View Room</option>
+                        <option value="pool-view" style="color:#000;">Pool View Room</option>
+                        <option value="cottages" style="color:#000;">The Cottages</option>
+                        <option value="grove-villa" style="color:#000;">The Grove Villa</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Guest count selector dropdown -->
+            <div class="booking-field">
+                <label for="booking-guests">Guests</label>
+                <div class="booking-input-wrapper" id="guests-dropdown-trigger" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="Guests selector">
+                    <i class="fa-solid fa-user-group"></i>
+                    <input type="text" id="booking-guests" value="2 Adults, 0 Children" readonly tabindex="-1">
+                    <i class="fa-solid fa-angle-down" style="margin-left:auto; margin-right:0; font-size:0.8rem;"></i>
+                </div>
+                
+                <div class="guests-dropdown-panel" id="guests-panel">
+                    <div class="guest-row">
+                        <div class="guest-label">
+                            <h5>Adults</h5>
+                            <p>Age 12+</p>
+                        </div>
+                        <div class="guest-counter">
+                            <button type="button" class="guest-btn" aria-label="Decrease Adults count" onclick="updateGuests('adults', -1)">-</button>
+                            <span class="guest-count" id="count-adults">2</span>
+                            <button type="button" class="guest-btn" aria-label="Increase Adults count" onclick="updateGuests('adults', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="guest-row">
+                        <div class="guest-label">
+                            <h5>Children</h5>
+                            <p>Age 2-12</p>
+                        </div>
+                        <div class="guest-counter">
+                            <button type="button" class="guest-btn" aria-label="Decrease Children count" onclick="updateGuests('children', -1)">-</button>
+                            <span class="guest-count" id="count-children">0</span>
+                            <button type="button" class="guest-btn" aria-label="Increase Children count" onclick="updateGuests('children', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-magnetic-container">
+                <button type="submit" class="booking-submit-btn btn-magnetic">Check Availability</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ==========================================================================
+       4. INTRO STORY SECTION & COUNTUP STATS
+       ========================================================================== */ -->
+    <section class="intro-section section-padding" id="about" aria-label="Resort Narrative Story">
+        <div class="container">
+            <div class="intro-grid">
+                
+                <!-- Narrative story text -->
+                <div class="intro-text-wrap" id="intro-text">
+                    <span class="subtitle-premium">OUR HERITAGE</span>
+                    <h2 class="title-premium">180 Acres of Pure Luxury & Natural Harmony</h2>
+                    <p class="intro-story">
+                        Oleander Farms is a boutique luxury farm retreat nestled in the peaceful, mist-kissed valleys of Karjat, Maharashtra. Spanning 180 acres of organic farmland and natural woods, we bring you a sanctuary where rustic earthiness seamlessly meets five-star hospitality.
+                    </p>
+                    <p class="intro-story" style="margin-bottom: 2.5rem;">
+                        Wander through our in-house greenery nursery, savor farm-to-table culinary delicacies, and relax by the lakeside while watching the reflection of the sunset behind the Sahyadri mountains. Oleander Farms is more than a resort—it is a handcrafted sanctuary designed to reconnect your soul with nature.
+                    </p>
+                    <div class="btn-magnetic-container">
+                        <a href="#rooms" class="btn-premium btn-magnetic">Explore Accommodations</a>
+                    </div>
+                </div>
+
+                <!-- Collage column -->
+                <div class="collage-container" id="intro-collage">
+                    <div class="collage-accent"></div>
+                    <div class="collage-img collage-img-1">
+                        <!-- Landscape Entry Gate -->
+                        <img src="assets/room-lawn-view.jpg" alt="Oleander Farms Entrance Gate with surrounding forest trees">
+                    </div>
+                    <div class="collage-img collage-img-2">
+                        <!-- Landscape Lake view -->
+                        <img src="assets/room-lake-view.png" alt="Panoramic view of Oleander Farms lake and hills backdrop">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats grid countup trigger -->
+            <div class="stats-grid" id="stats-section" aria-label="Key Facts and Statistics">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="180">0</div>
+                    <div class="stat-label">Lush Acres</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="6">0</div>
+                    <div class="stat-label">Luxury Stays</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="20">0</div>
+                    <div class="stat-label">Curated Activities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label">Dining Venues</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       5. ACCOMMODATIONS GRID (3D Tilt Cards)
+       ========================================================================== -->
+    <section class="rooms-section section-padding" id="rooms" aria-label="Available Accommodations Grid">
+        <div class="container">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto 4rem;">
+                <span class="subtitle-premium">ACCOMMODATIONS</span>
+                <h2 class="title-premium">Sanctuaries Designed for Absolute Peace</h2>
+                <p style="opacity: 0.8;">Choose from our collection of lakeside suites, garden rooms, private plunge pools, and spacious villas—each built to bring nature closer to your bed.</p>
+            </div>
+
+            <div class="rooms-grid">
+                
+                <!-- 1. Lake View Room -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag">Lakeside Luxury</span>
+                            <img src="assets/room-lake-view.png" alt="Scenic view of Lake View Room interior showing layout" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">Lake View Room</h3>
+                            <p class="room-desc">Wake up to the golden rays reflecting off the serene private lake, surrounded by Sahyadri views.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 3 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 450 Sq Ft</li>
+                                <li><i class="fa-solid fa-binoculars" aria-hidden="true"></i> Lake View</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹16,500 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the Lake View Room">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Plunge Pool Room -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag">Private Oasis</span>
+                            <img src="assets/room-plunge-pool.jpg" alt="Interior of Plunge Pool Room with views of nature outside" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">Plunge Pool Room</h3>
+                            <p class="room-desc">Enjoy complete privacy in your own personal plunge pool looking out over the misty valleys.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 3 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 520 Sq Ft</li>
+                                <li><i class="fa-solid fa-water-ladder" aria-hidden="true"></i> Plunge Pool</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹21,000 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the Plunge Pool Room">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Lawn View Room -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag">Garden Serenity</span>
+                            <img src="assets/room-lawn-view.jpg" alt="Lawn View Room showing modern bed layout and natural wood trims" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">Lawn View Room</h3>
+                            <p class="room-desc">Step directly out onto manicured green lawns and breathe in the aroma of blooming jasmine.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 3 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 420 Sq Ft</li>
+                                <li><i class="fa-solid fa-seedling" aria-hidden="true"></i> Garden Deck</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹14,000 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the Lawn View Room">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Pool View Room -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag">Resort Center</span>
+                            <img src="assets/room-pool-view.jpg" alt="Spacious interior layout of the Pool View Room with gold lighting accents" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">Pool View Room</h3>
+                            <p class="room-desc">Overlooking our azure resort swimming pool and deck, perfect for quick access to the water.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 3 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 440 Sq Ft</li>
+                                <li><i class="fa-solid fa-water" aria-hidden="true"></i> Pool View</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹15,000 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the Pool View Room">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Cottages -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag">Rustic Charm</span>
+                            <img src="assets/room-cottages.webp" alt="Charming external views of the wooden cottages under forest trees" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">The Cottages</h3>
+                            <p class="room-desc">Freestanding wooden cottages offering cozy, rustic interiors with a luxury cabin charm.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 2 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 380 Sq Ft</li>
+                                <li><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> Cozy Cabin</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹12,500 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the wooden Cottages">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Grove Villa -->
+                <div class="room-card-wrapper">
+                    <div class="room-card" tabindex="0">
+                        <div class="card-shine"></div>
+                        <div class="room-img-container">
+                            <span class="room-tag"> Breathtaking Estate</span>
+                            <img src="assets/room-grove-villa.jpg" alt="Exquisite private deck design of the luxury Grove Villa" loading="lazy">
+                            <div class="room-img-overlay"></div>
+                        </div>
+                        <div class="room-card-content">
+                            <h3 class="room-title">The Grove Villa</h3>
+                            <p class="room-desc">Our flagship multi-bedroom villa with private lawns, a lounge area, and personal butler service.</p>
+                            <ul class="room-specs">
+                                <li><i class="fa-solid fa-user" aria-hidden="true"></i> 8 Guests</li>
+                                <li><i class="fa-solid fa-maximize" aria-hidden="true"></i> 2200 Sq Ft</li>
+                                <li><i class="fa-solid fa-star" aria-hidden="true"></i> Private Estate</li>
+                            </ul>
+                            <div class="room-footer">
+                                <div class="room-price">₹45,000 <span>/ Night</span></div>
+                                <a href="#" class="room-cta" aria-label="Discover more about the premium Grove Villa">Discover More <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       6. AMENITIES PARALLAX SHOWCASE
+       ========================================================================== -->
+    <section class="amenities-section section-padding" id="amenities" aria-label="Resort Amenities Parallax Showcase">
+        <div class="container">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto 6rem;">
+                <span class="subtitle-premium" style="color: var(--color-sand);">AMENITIES</span>
+                <h2 class="title-premium">Curated Comforts & Activities</h2>
+                <p style="opacity: 0.85;">Whether you are seeking physical rejuvenation, a relaxing dip, or a high-end gastronomic journey, our five-star amenities cater to every whim.</p>
+            </div>
+
+            <!-- Panel 1: Infinity Pool -->
+            <div class="amenity-panel">
+                <div class="amenity-img-wrap" id="amenity-img-1">
+                    <img src="assets/amenity-pool.jpg" alt="Stunning infinity swimming pool looking out over mountains" loading="lazy">
+                </div>
+                <div class="amenity-text-wrap" id="amenity-text-1">
+                    <span class="subtitle-premium" style="margin-bottom: 0.5rem;">AQUATIC BLISS</span>
+                    <h3 class="amenity-title">The Infinity Pool</h3>
+                    <p class="amenity-desc">
+                        Our temperature-controlled infinity edge pool blends seamlessly with the natural horizon. Float gently in the calm waters while gazing at the green valleys of Karjat.
+                    </p>
+                    <ul class="amenity-features">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Pool-side Service</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Towel Service</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Kids Lounge Area</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sunbeds & Cabanas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Panel 2: Restobar -->
+            <div class="amenity-panel">
+                <div class="amenity-img-wrap" id="amenity-img-2">
+                    <img src="assets/amenity-restobar.jpg" alt="Cozy layout of the luxury Lake-view resto bar and seating area" loading="lazy">
+                </div>
+                <div class="amenity-text-wrap" id="amenity-text-2">
+                    <span class="subtitle-premium" style="margin-bottom: 0.5rem;">GASTRONOMY</span>
+                    <h3 class="amenity-title">Lake-View RestoBar</h3>
+                    <p class="amenity-desc">
+                        Sip on hand-crafted botanical cocktails and enjoy global cuisine cooked with ingredients freshly sourced from our organic farms, all with a serene lake-view backdrop.
+                    </p>
+                    <ul class="amenity-features">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Organic Ingredients</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Indoor & Deck Seating</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Wine Pairing</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Live Musicians</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Panel 3: Gym -->
+            <div class="amenity-panel">
+                <div class="amenity-img-wrap" id="amenity-img-3">
+                    <img src="assets/amenity-gym.jpg" alt="Fully equipped luxury gym with cardio and weight equipment" loading="lazy">
+                </div>
+                <div class="amenity-text-wrap" id="amenity-text-3">
+                    <span class="subtitle-premium" style="margin-bottom: 0.5rem;">WELLNESS</span>
+                    <h3 class="amenity-title">Fully Equipped Gym</h3>
+                    <p class="amenity-desc">
+                        Keep up with your fitness regime with our high-end cardio and strength machinery, offering massive floor-to-ceiling glass windows overlooking the forest greenery.
+                    </p>
+                    <ul class="amenity-features">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> LifeFitness Equipment</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Personal Trainers</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Steam & Sauna</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Juice & Protein Bar</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       7. TESTIMONIALS SLIDER CAROUSEL
+       ========================================================================== -->
+    <section class="testimonials-section section-padding" aria-label="Customer Reviews">
+        <div class="container">
+            <div class="text-center" style="max-width: 600px; margin: 0 auto 2rem;">
+                <span class="subtitle-premium">TESTIMONIALS</span>
+                <h2 class="title-premium">What Our Guests Say</h2>
+            </div>
+
+            <div class="testimonials-carousel-container" id="testimonials-carousel">
+                <!-- Navigation arrows -->
+                <button class="slider-btn slider-btn-prev" id="test-prev" aria-label="Previous Testimonial">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn slider-btn-next" id="test-next" aria-label="Next Testimonial">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Slider track -->
+                <div class="testimonial-slider">
+                    
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide active">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "A magical getaway close to Mumbai. The lake view from our plunge pool room was absolutely breathtaking. Saltt Restaurant is world-class!"
+                        </p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">RS</div>
+                            <div class="testimonial-info">
+                                <h4>Riya Sharma</h4>
+                                <p>Mumbai, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "The 180-acre property is meticulously maintained. Walking through the nursery and waking up to the valley view was pure bliss."
+                        </p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">VA</div>
+                            <div class="testimonial-info">
+                                <h4>Vikram Aditya</h4>
+                                <p>Pune, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "We hosted our wedding at Oleander Farms and it felt like a dream. The staff went above and beyond, and our guests were in awe."
+                        </p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">N&A</div>
+                            <div class="testimonial-info">
+                                <h4>Natasha & Amit</h4>
+                                <p>Delhi, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "A perfect blend of rustic nature and five-star luxury. The infinity pool overlooking the hills is a masterpiece."
+                        </p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">SM</div>
+                            <div class="testimonial-info">
+                                <h4>Sameer Mehta</h4>
+                                <p>Mumbai, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-stars" aria-label="5 stars rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "A rejuvenating experience. The spa treatments were incredible, and the entire property has an aura of peace and calm."
+                        </p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">PD</div>
+                            <div class="testimonial-info">
+                                <h4>Priya Deshmukh</h4>
+                                <p>Nagpur, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider indicators -->
+                <div class="slider-dots" id="test-dots">
+                    <div class="slider-dot active" role="button" aria-label="Go to slide 1"></div>
+                    <div class="slider-dot" role="button" aria-label="Go to slide 2"></div>
+                    <div class="slider-dot" role="button" aria-label="Go to slide 3"></div>
+                    <div class="slider-dot" role="button" aria-label="Go to slide 4"></div>
+                    <div class="slider-dot" role="button" aria-label="Go to slide 5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       8. THE OLEANDER DIFFERENCE
+       ========================================================================== -->
+    <section class="difference-section section-padding" aria-label="Core Brand Differences">
+        <div class="container">
+            <div class="text-center" style="max-width: 600px; margin: 0 auto 4rem;">
+                <span class="subtitle-premium">THE OLEANDER STYLE</span>
+                <h2 class="title-premium">The Oleander Difference</h2>
+            </div>
+
+            <div class="diff-grid">
+                
+                <!-- Card 1 -->
+                <div class="diff-card">
+                    <div class="diff-icon-wrap">
+                        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="diff-title">Nature-Bound Stays</h3>
+                    <p class="diff-desc">Immerse yourself in green forest wilderness while enjoying standard 5-star comforts and luxuries.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="diff-card">
+                    <div class="diff-icon-wrap">
+                        <i class="fa-solid fa-face-smile" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="diff-title">Fulfilment for All</h3>
+                    <p class="diff-desc">Handcrafted activities, nurseries, games, and wine tastings for families, kids, and couples.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="diff-card">
+                    <div class="diff-icon-wrap">
+                        <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="diff-title">Surreal Celebrations</h3>
+                    <p class="diff-desc">Celebrate your wedding, anniversaries, and corporate retreats against a backdrop of lakes and mountains.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="diff-card">
+                    <div class="diff-icon-wrap">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="diff-title">Unparalleled Comfort</h3>
+                    <p class="diff-desc">Personalized host service, luxury bedding, and 24/7 custom support to make your stay memorable.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       9. PRESS/FEATURED-IN LOGO STRIP
+       ========================================================================== -->
+    <section class="press-section" aria-label="Press and Media Features">
+        <div class="container">
+            <div class="press-strip">
+                <div class="press-logo">
+                    <img src="assets/press-traveller.webp" alt="Conde Nast Traveller logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-curlytales.webp" alt="Curly Tales logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-elle.webp" alt="Elle Magazine logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-femina.webp" alt="Femina logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-grazia.webp" alt="Grazia logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-gq.webp" alt="GQ India logo">
+                </div>
+                <div class="press-logo">
+                    <img src="assets/press-ad.webp" alt="Architectural Digest logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       10. FOOTER & NEWSLETTER SIGNUP
+       ========================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Col 1: About & Socials -->
+                <div>
+                    <img src="assets/logo.svg" alt="Oleander Farms Logo" class="footer-logo">
+                    <p class="footer-desc">
+                        Escape to 180 acres of curated luxury in Karjat. Unwind in private suites, dine at award-winning venues, and create memories amidst lush green nature.
+                    </p>
+                    <ul class="footer-socials">
+                        <li><a href="https://www.instagram.com/oleanderfarms/" target="_blank" aria-label="Visit Oleander Farms Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="https://www.facebook.com/oleanderfarmsindia" target="_blank" aria-label="Visit Oleander Farms Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="#" aria-label="Visit Oleander Farms TripAdvisor"><i class="fa-brands fa-tripadvisor"></i></a></li>
+                        <li><a href="#" aria-label="Visit Oleander Farms YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="footer-col-title">The Resort</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#rooms">Accommodations</a></li>
+                        <li><a href="#amenities">Resort Amenities</a></li>
+                        <li><a href="#">Surreal Weddings</a></li>
+                        <li><a href="#">Wellness & Spa</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Experiences -->
+                <div>
+                    <h4 class="footer-col-title">Experiences</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Saltt Restaurant</a></li>
+                        <li><a href="#">Kensho Greenery</a></li>
+                        <li><a href="#">Vintage Car Rides</a></li>
+                        <li><a href="#">The Common House</a></li>
+                        <li><a href="#">Padel Tennis Court</a></li>
+                        <li><a href="#">Let's Play Arcade</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Address & Newsletter -->
+                <div>
+                    <h4 class="footer-col-title">Contact Us</h4>
+                    <address class="footer-address">
+                        Oleander Farms Pvt Ltd,<br>
+                        Karjat Chowk Road, Wavarle Village,<br>
+                        Khalapur, Karjat, Maharashtra 410206.
+                    </address>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 98765 43210</li>
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@oleanderfarms.com</li>
+                    </ul>
+                    
+                    <div class="newsletter-form">
+                        <h5 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-sand); margin-top: 1.5rem; margin-bottom: 0.5rem;">Join Our Newsletter</h5>
+                        <form id="subscribe-form" onsubmit="handleSubscribe(event)" aria-label="Newsletter Subscription Form">
+                            <div class="newsletter-input-group">
+                                <input type="email" id="subscriber-email" placeholder="Your Email Address" aria-label="Email Address for Newsletter" required>
+                                <button type="submit" class="newsletter-submit-btn" aria-label="Subscribe to newsletter">
+                                    <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="newsletter-msg" id="newsletter-msg" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom footer -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Oleander Farms Resort. Redesigned with Earthy Luxury.</p>
+                <p>Designed by Antigravity | <a href="#" style="color: var(--color-sand);">Privacy Policy</a> | <a href="#" style="color: var(--color-sand);">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       11. JAVASCRIPT & MOTION LIBRARIES (Three.js, GSAP, Flatpickr)
+       ========================================================================== -->
+    <!-- Three.js (WebGL 3D Library) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP & ScrollTrigger for Scroll Reveals -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Flatpickr (Datepicker) JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        // Register GSAP ScrollTrigger plugin
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* ==========================================================================
+           A. CUSTOM CURSOR & HIGHLIGHTS
+           ========================================================================== */
+        const cursorGlow = document.getElementById('cursor-glow');
+        const cursorDot = document.getElementById('cursor-dot');
+        let mouseX = 0, mouseY = 0;
+        let glowX = 0, glowY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Set position of dot instantly
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Smooth glow follow (lerp interpolation)
+        function updateGlowPosition() {
+            glowX += (mouseX - glowX) * 0.15;
+            glowY += (mouseY - glowY) * 0.15;
+            
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            
+            requestAnimationFrame(updateGlowPosition);
+        }
+        updateGlowPosition();
+
+        // Hover scale effects on interactive elements
+        const hoverables = document.querySelectorAll('a, button, select, input, .guest-btn, .room-card, .press-logo, [role="button"]');
+        hoverables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorGlow.style.width = '65px';
+                cursorGlow.style.height = '65px';
+                cursorGlow.style.borderColor = 'var(--color-gold)';
+                cursorGlow.style.backgroundColor = 'rgba(207, 181, 59, 0.08)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorGlow.style.width = '40px';
+                cursorGlow.style.height = '40px';
+                cursorGlow.style.borderColor = 'var(--color-sand)';
+                cursorGlow.style.backgroundColor = 'transparent';
+            });
+        });
+
+        /* ==========================================================================
+           B. MAGNETIC BUTTONS MICRO-INTERACTION
+           ========================================================================== */
+        const magneticBtns = document.querySelectorAll('.btn-magnetic');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                // Get mouse coordinates relative to the button center
+                const btnCenterX = rect.left + rect.width / 2;
+                const btnCenterY = rect.top + rect.height / 2;
+                const pullX = (e.clientX - btnCenterX) * 0.35;
+                const pullY = (e.clientY - btnCenterY) * 0.35;
+                
+                btn.style.transform = `translate(${pullX}px, ${pullY}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        /* ==========================================================================
+           C. STICKY GLASS NAVBAR SCROLL EFFECT
+           ========================================================================== */
+        const header = document.getElementById('main-header');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            // Hide/Show navbar based on scroll direction
+            if (currentScrollY > 100 && currentScrollY > lastScrollY) {
+                header.classList.add('header-hidden');
+            } else {
+                header.classList.remove('header-hidden');
+            }
+            
+            // Change background opacity based on scroll position
+            if (currentScrollY > 50) {
+                header.style.backgroundColor = 'rgba(13, 27, 23, 0.95)';
+            } else {
+                header.style.backgroundColor = 'rgba(30, 53, 47, 0.8)';
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+
+        /* ==========================================================================
+           D. MOBILE NAVIGATION DRAWER
+           ========================================================================== */
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileClose = document.getElementById('mobile-nav-close');
+        const mobileDrawer = document.getElementById('mobile-nav-drawer');
+        const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+
+        function toggleMobileNav(open) {
+            if (open) {
+                mobileDrawer.classList.add('active');
+                mobileBackdrop.classList.add('active');
+                mobileToggle.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileDrawer.classList.remove('active');
+                mobileBackdrop.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        mobileToggle.addEventListener('click', () => toggleMobileNav(true));
+        mobileClose.addEventListener('click', () => toggleMobileNav(false));
+        mobileBackdrop.addEventListener('click', () => toggleMobileNav(false));
+
+        // Close mobile drawer when clicking links
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileNav(false));
+        });
+
+        // Toggle mobile submenus
+        document.querySelectorAll('.has-submenu').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const submenu = link.nextElementSibling;
+                const icon = link.querySelector('i');
+                if (submenu.style.display === 'none' || !submenu.style.display) {
+                    submenu.style.display = 'flex';
+                    submenu.style.flexDirection = 'column';
+                    submenu.style.gap = '0.5rem';
+                    icon.className = 'fa-solid fa-minus';
+                } else {
+                    submenu.style.display = 'none';
+                    icon.className = 'fa-solid fa-plus';
+                }
+            });
+        });
+
+        /* ==========================================================================
+           E. FLAT PICKR DATE CONFIGURATION
+           ========================================================================== */
+        const checkinPicker = flatpickr("#check-in", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            onChange: function(selectedDates, dateStr, instance) {
+                checkoutPicker.set("minDate", dateStr);
+            }
+        });
+
+        const checkoutPicker = flatpickr("#check-out", {
+            dateFormat: "Y-m-d",
+            minDate: "today"
+        });
+
+        /* ==========================================================================
+           F. GUESTS COUNTER DROPDOWN WIDGET
+           ========================================================================== */
+        const guestsTrigger = document.getElementById('guests-dropdown-trigger');
+        const guestsPanel = document.getElementById('guests-panel');
+        const guestsInput = document.getElementById('booking-guests');
+        let countAdults = 2;
+        let countChildren = 0;
+
+        guestsTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = guestsPanel.classList.toggle('active');
+            guestsTrigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        });
+
+        // Keyboard press space/enter opens guest dropdown
+        guestsTrigger.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                const isActive = guestsPanel.classList.toggle('active');
+                guestsTrigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!guestsPanel.contains(e.target) && e.target !== guestsTrigger) {
+                guestsPanel.classList.remove('active');
+                guestsTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        function updateGuests(type, val) {
+            if (type === 'adults') {
+                countAdults = Math.max(1, countAdults + val);
+                document.getElementById('count-adults').textContent = countAdults;
+            } else if (type === 'children') {
+                countChildren = Math.max(0, countChildren + val);
+                document.getElementById('count-children').textContent = countChildren;
+            }
+            guestsInput.value = `${countAdults} Adults, ${countChildren} Children`;
+        }
+
+        /* ==========================================================================
+           G. THREE.JS 3D WATER RIPPLE SHADER & FLOATING LEAVES SYSTEM
+           ========================================================================== */
+        // Canvas Setup
+        const canvasContainer = document.getElementById('hero-webgl-container');
+        const bgScene = new THREE.Scene();
+        const leavesScene = new THREE.Scene();
+        
+        // Setup two cameras: Orthographic for background texture cover, Perspective for 3D leaves
+        const orthoCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const perspectiveCamera = new THREE.PerspectiveCamera(45, canvasContainer.clientWidth / canvasContainer.clientHeight, 1, 100);
+        perspectiveCamera.position.z = 10;
+        
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.getElementById('webgl-hero'),
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance"
+        });
+        renderer.setSize(canvasContainer.clientWidth, canvasContainer.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Shader Variables & Uniforms
+        const uniforms = {
+            uTime: { value: 0.0 },
+            uTexture: { value: null },
+            uResolution: { value: new THREE.Vector2(canvasContainer.clientWidth, canvasContainer.clientHeight) },
+            uImageResolution: { value: new THREE.Vector2(1, 1) },
+            uMouse: { value: new THREE.Vector2(0.5, 0.5) }
+        };
+
+        // Vertex Shader
+        const vertexShaderCode = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        // Fragment Shader: Custom displacement math for lake ripples and mouse ripples
+        const fragmentShaderCode = `
+            uniform float uTime;
+            uniform sampler2D uTexture;
+            uniform vec2 uResolution;
+            uniform vec2 uImageResolution;
+            uniform vec2 uMouse;
+            varying vec2 vUv;
+
+            void main() {
+                // Aspect Ratio Corrected UV mapping (object-fit: cover for WebGL)
+                vec2 ratio = vec2(
+                    min((uResolution.x / uResolution.y) / (uImageResolution.x / uImageResolution.y), 1.0),
+                    min((uResolution.y / uResolution.x) / (uImageResolution.y / uImageResolution.x), 1.0)
+                );
+                vec2 uv = vec2(
+                    vUv.x * ratio.x + (1.0 - ratio.x) * 0.5,
+                    vUv.y * ratio.y + (1.0 - ratio.y) * 0.5
+                );
+                
+                // Water area selection (lake is primarily the lower ~45% of the panoramic banner)
+                float inWater = smoothstep(0.52, 0.12, uv.y);
+                
+                // 1. Natural Ambient Water Ripples
+                float rippleStrength = inWater * 0.0055;
+                float rippleX = sin(uv.x * 20.0 + uTime * 1.8) * 0.4;
+                float rippleY = cos(uv.y * 24.0 - uTime * 2.2) * 0.4;
+                float rippleDiag = sin((uv.x + uv.y) * 18.0 + uTime * 1.5) * 0.2;
+                vec2 naturalOffset = vec2(rippleX + rippleDiag, rippleY + rippleDiag) * rippleStrength;
+                
+                // 2. Mouse-Interactive Physical Ripples
+                float mouseDistance = distance(uv, uMouse);
+                float mouseRippleFactor = sin(mouseDistance * 50.0 - uTime * 6.0) * exp(-mouseDistance * 12.0);
+                vec2 mouseOffset = normalize(uv - uMouse) * mouseRippleFactor * inWater * 0.007;
+                
+                // Combine offsets
+                vec2 finalUv = uv + naturalOffset + mouseOffset;
+                
+                // Sample image
+                vec4 texColor = texture2D(uTexture, finalUv);
+                
+                // 3. Dynamic Sunlight Reflection Shimmer
+                if (uv.y < 0.52) {
+                    float shimmer = sin(finalUv.x * 90.0 + uTime * 4.0) * cos(finalUv.y * 70.0 - uTime * 3.0);
+                    shimmer = smoothstep(0.82, 1.0, shimmer);
+                    // Add warm gold/sunlit glare to ripples
+                    texColor.rgb += vec3(0.12, 0.10, 0.06) * shimmer * inWater;
+                }
+                
+                gl_FragColor = texColor;
+            }
+        `;
+
+        // Load Background texture
+        const textureLoader = new THREE.TextureLoader();
+        textureLoader.load('assets/hero-banner.png', (texture) => {
+            texture.minFilter = THREE.LinearFilter;
+            texture.generateMipmaps = false;
+            
+            // Set resolutions
+            uniforms.uTexture.value = texture;
+            uniforms.uImageResolution.value.set(texture.image.width, texture.image.height);
+            
+            // Create Plane Mesh
+            const geometry = new THREE.PlaneGeometry(2, 2);
+            const material = new THREE.ShaderMaterial({
+                vertexShader: vertexShaderCode,
+                fragmentShader: fragmentShaderCode,
+                uniforms: uniforms,
+                depthWrite: false,
+                depthTest: false
+            });
+            
+            const mesh = new THREE.Mesh(geometry, material);
+            bgScene.add(mesh);
+        });
+
+        // Mouse Move handler for ripples
+        let targetMouseX = 0.5, targetMouseY = 0.5;
+        let currentMouseX = 0.5, currentMouseY = 0.5;
+
+        window.addEventListener('mousemove', (e) => {
+            // Get relative height of cursor on screen
+            targetMouseX = e.clientX / window.innerWidth;
+            targetMouseY = 1.0 - (e.clientY / window.innerHeight);
+        });
+
+        // 3D FLOATING LEAVES OVERLAY
+        const leafColors = [0x2E4A3F, 0x486E5E, 0x6A8F7B, 0xD4A373]; // Earthy greens and sand colors
+        const leaves = [];
+        const leafCount = 18;
+
+        for (let i = 0; i < leafCount; i++) {
+            // Curved leaf shape geometry using Plane bent via random rotation
+            const leafGeo = new THREE.PlaneGeometry(0.2, 0.12, 2, 2);
+            const leafMat = new THREE.MeshBasicMaterial({
+                color: leafColors[Math.floor(Math.random() * leafColors.length)],
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.75
+            });
+            
+            const leafMesh = new THREE.Mesh(leafGeo, leafMat);
+            
+            // Random placements in perspective box
+            resetLeaf(leafMesh);
+            leafMesh.position.y = Math.random() * 8 - 4; // scatter initially
+            
+            leavesScene.add(leafMesh);
+            leaves.push({
+                mesh: leafMesh,
+                fallSpeed: 0.008 + Math.random() * 0.012,
+                swaySpeed: 1 + Math.random() * 1.5,
+                swayWidth: 0.2 + Math.random() * 0.3,
+                rotationSpeedX: Math.random() * 0.02,
+                rotationSpeedY: Math.random() * 0.02,
+                rotationSpeedZ: Math.random() * 0.01,
+                time: Math.random() * 100
+            });
+        }
+
+        function resetLeaf(leaf) {
+            leaf.position.x = (Math.random() - 0.5) * 8; // boundary limit
+            leaf.position.y = 5.5; // top off-screen
+            leaf.position.z = -1 - Math.random() * 4; // depth range
+            leaf.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        }
+
+        // Resize Handler
+        window.addEventListener('resize', () => {
+            const width = canvasContainer.clientWidth;
+            const height = canvasContainer.clientHeight;
+            
+            // Update cameras
+            perspectiveCamera.aspect = width / height;
+            perspectiveCamera.updateProjectionMatrix();
+            
+            renderer.setSize(width, height);
+            
+            // Update uniform resolutions
+            uniforms.uResolution.value.set(width, height);
+        });
+
+        // Animation / Render Loop
+        const clock = new THREE.Clock();
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const time = clock.getElapsedTime();
+            uniforms.uTime.value = time;
+            
+            // Smoothly lerp mouse coordinate uniforms
+            currentMouseX += (targetMouseX - currentMouseX) * 0.12;
+            currentMouseY += (targetMouseY - currentMouseY) * 0.12;
+            uniforms.uMouse.value.set(currentMouseX, currentMouseY);
+            
+            // Animate floating leaves
+            leaves.forEach(leaf => {
+                leaf.time += 0.01;
+                
+                // Fall
+                leaf.mesh.position.y -= leaf.fallSpeed;
+                
+                // Sway (horizontal sine wave)
+                leaf.mesh.position.x += Math.sin(leaf.time * leaf.swaySpeed) * 0.003;
+                
+                // Rotate
+                leaf.mesh.rotation.x += leaf.rotationSpeedX;
+                leaf.mesh.rotation.y += leaf.rotationSpeedY;
+                leaf.mesh.rotation.z += leaf.rotationSpeedZ;
+                
+                // Reset if fallen past container view height
+                if (leaf.mesh.position.y < -5) {
+                    resetLeaf(leaf.mesh);
+                }
+            });
+            
+            // Render Background Scene & Leaves Scene
+            renderer.autoClear = false;
+            renderer.clear();
+            
+            bgScene.children.length > 0 && renderer.render(bgScene, orthoCamera);
+            renderer.render(leavesScene, perspectiveCamera);
+        }
+        
+        animate();
+
+        /* ==========================================================================
+           H. GSAP SCROLL TRIGGER REVEAL ANIMATIONS
+           ========================================================================== */
+        // 1. Hero Reveal timelines
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to("#hero-headline", { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" })
+              .to(".hero-buttons", { opacity: 1, y: 0, duration: 1.0, ease: "power4.out" }, "-=0.8");
+        });
+
+        // 2. Intro story reveal
+        gsap.to("#intro-text", {
+            scrollTrigger: {
+                trigger: "#intro-text",
+                start: "top 85%",
+                toggleActions: "play none none none"
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out"
+        });
+
+        gsap.from("#intro-collage img", {
+            scrollTrigger: {
+                trigger: "#intro-collage",
+                start: "top 80%"
+            },
+            scale: 1.15,
+            duration: 1.5,
+            ease: "power3.out"
+        });
+
+        // 3. Stats Section Countup animation
+        const stats = document.querySelectorAll('.stat-number');
+        gsap.to("#stats-section", {
+            scrollTrigger: {
+                trigger: "#stats-section",
+                start: "top 85%",
+                onEnter: () => {
+                    stats.forEach(stat => {
+                        const target = parseInt(stat.getAttribute('data-target'));
+                        const countObj = { val: 0 };
+                        gsap.to(countObj, {
+                            val: target,
+                            duration: 2.2,
+                            ease: "power2.out",
+                            onUpdate: function() {
+                                stat.textContent = Math.floor(countObj.val) + "+";
+                            }
+                        });
+                    });
+                }
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1
+        });
+
+        // 4. Parallax Amenities panels
+        const panels = [1, 2, 3];
+        panels.forEach(num => {
+            // Text slide up fade in
+            gsap.to(`#amenity-text-${num}`, {
+                scrollTrigger: {
+                    trigger: `#amenity-text-${num}`,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+            
+            // Image subtle parallax depth scroll
+            gsap.from(`#amenity-img-${num} img`, {
+                scrollTrigger: {
+                    trigger: `#amenity-img-${num}`,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                },
+                yPercent: 18,
+                ease: "none"
+            });
+        });
+
+        /* ==========================================================================
+           J. 3D TILT ROOM CARDS
+           ========================================================================== */
+        const cards = document.querySelectorAll('.room-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const percentX = (x - centerX) / centerX; // scale from -1.0 to 1.0
+                const percentY = (y - centerY) / centerY; // scale from -1.0 to 1.0
+                
+                const maxRotation = 10; // degrees
+                const rotateX = -percentY * maxRotation;
+                const rotateY = percentX * maxRotation;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                
+                // Card gloss layer translation
+                const shine = card.querySelector('.card-shine');
+                if (shine) {
+                    shine.style.transform = `translate(${percentX * 25}px, ${percentY * 25}px)`;
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                const shine = card.querySelector('.card-shine');
+                if (shine) {
+                    shine.style.transform = `translate(0, 0)`;
+                }
+            });
+        });
+
+        /* ==========================================================================
+           K. TESTIMONIALS SLIDER CAROUSEL WITH SWIPE SUPPORT
+           ========================================================================== */
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.getElementById('test-prev');
+        const nextBtn = document.getElementById('test-next');
+        const carousel = document.getElementById('testimonials-carousel');
+        let activeIndex = 0;
+        let slideTimer;
+
+        function showSlide(index) {
+            slides[activeIndex].classList.remove('active');
+            dots[activeIndex].classList.remove('active');
+            
+            activeIndex = (index + slides.length) % slides.length;
+            
+            slides[activeIndex].classList.add('active');
+            dots[activeIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(activeIndex + 1);
+        }
+
+        function startAutoplay() {
+            slideTimer = setInterval(nextSlide, 6000);
+        }
+
+        function stopAutoplay() {
+            clearInterval(slideTimer);
+        }
+
+        // Listeners for click controls
+        prevBtn.addEventListener('click', () => {
+            showSlide(activeIndex - 1);
+            stopAutoplay();
+            startAutoplay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            stopAutoplay();
+            startAutoplay();
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                showSlide(idx);
+                stopAutoplay();
+                startAutoplay();
+            });
+        });
+
+        // Touch swipe support for mobiles/tablets
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        }, { passive: true });
+
+        function handleSwipeGesture() {
+            const swipeThreshold = 50; // pixels
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Swipe Left -> Next Slide
+                nextSlide();
+                stopAutoplay();
+                startAutoplay();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                // Swipe Right -> Previous Slide
+                showSlide(activeIndex - 1);
+                stopAutoplay();
+                startAutoplay();
+            }
+        }
+
+        // Play/Pause slide timer on mouse hover
+        carousel.addEventListener('mouseenter', stopAutoplay);
+        carousel.addEventListener('mouseleave', startAutoplay);
+
+        // Initial setup
+        startAutoplay();
+
+        /* ==========================================================================
+           L. FOOTER NEWSLETTER VALIDATION & SUCCESS ANIMATION
+           ========================================================================== */
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('subscriber-email');
+            const msgDiv = document.getElementById('newsletter-msg');
+            const email = emailInput.value.trim();
+            
+            // Simple validation regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (emailRegex.test(email)) {
+                // Success feedback
+                msgDiv.textContent = "Thank you! Check your inbox for exclusive farm updates.";
+                msgDiv.className = "newsletter-msg success";
+                emailInput.value = "";
+                
+                // Clear success msg after 5s
+                setTimeout(() => {
+                    msgDiv.textContent = "";
+                    msgDiv.className = "newsletter-msg";
+                }, 5000);
+            } else {
+                // Error feedback
+                msgDiv.textContent = "Please enter a valid email address.";
+                msgDiv.className = "newsletter-msg error";
+            }
+        }
+    </script>
+</body>
+</html>
